@@ -4,6 +4,7 @@ const M=window.MAP,C=window.CONTENT,reduce=matchMedia('(prefers-reduced-motion:r
 const cv=$('#map'),cx=cv.getContext('2d'),T0=performance.now(),TLS=[1.44,43.6];
 const DEST=[[-74,40.7],[139.7,35.7],[55.3,25.2],[151.2,-33.9],[-46.6,-23.5],[103.8,1.35],[28,-26]];
 let W,H,D,mw,mh,ox,oy,cache=null,px=0,py=0,tx=0,ty=0,pan={x:0,y:0},panT={x:0,y:0},glints=[];
+let revealObserver=null;
 const ll=(lo,la)=>[(lo+180)/360*mw,(M.top-la)/(M.top-M.bot)*mh];
 
 function layout(){
@@ -93,12 +94,33 @@ function fly(){return new Promise(res=>{
  panT.x=110;panT.y=80;clouds();
  b.animate([{transform:f(sx,sy,.7)},{transform:f(ex,ey,1.2)}],{duration:7500,easing:'cubic-bezier(.4,.1,.35,1)',fill:'forwards'}).onfinish=()=>{b.style.display='none';res()}})}
 function initReveals(){
+ if(revealObserver)revealObserver.disconnect();
  const items=[...document.querySelectorAll('#after [data-reveal]')];
  if(reduce||!('IntersectionObserver' in window)){items.forEach(item=>item.classList.add('is-visible'));return}
- const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
+ revealObserver=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
  if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target)}
  }),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
- items.forEach(item=>observer.observe(item));
+ items.forEach(item=>revealObserver.observe(item));
+}
+function prepareMessageLines(){
+ document.querySelectorAll('#msg p').forEach(paragraph=>{
+  const text=paragraph.dataset.messageText||paragraph.textContent;
+  paragraph.dataset.messageText=text;
+  paragraph.textContent=text;
+  const node=paragraph.firstChild,range=document.createRange(),lines=[];
+  const words=/\S+/g;let match,currentTop=null,currentLine='';
+  while((match=words.exec(text))){
+   range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);
+   const top=range.getBoundingClientRect().top;
+   if(currentTop!==null&&Math.abs(top-currentTop)>1){lines.push(currentLine);currentLine=''}
+   currentTop=top;currentLine+=(currentLine?' ':'')+match[0];
+  }
+  if(currentLine)lines.push(currentLine);
+  paragraph.replaceChildren(...lines.map((text,index)=>{
+   const line=document.createElement('span');line.className='message-line';line.dataset.reveal='';
+   line.style.setProperty('--line-index',index);line.textContent=text;return line;
+  }));
+ });
 }
 function startScrollCue(){
  const cue=$('#scroll-cue'),after=$('#after');
@@ -135,24 +157,24 @@ async function board(){
  $('#intro').classList.add('away');await sleep(1000);
  let flight=Promise.resolve();
  for(const st of C.steps){
-  const line=$('#line'),isDestination=st.t===C.gift.title;
-  line.textContent=isDestination?'???':st.t;$('#sub').textContent=st.s||'';
+  const line=$('#line');
+  line.textContent=st.t;$('#sub').textContent=st.s||'';
   stage.className='stage'+(st.k?' big':'');void stage.offsetWidth;stage.classList.add('on');
-  if(isDestination){
-   await sleep(reduce?0:450);
-   line.replaceChildren(...Array.from(st.t, (letter,i)=>{
-    const tile=document.createElement('span');tile.className='flip-letter';tile.textContent=letter;
-    tile.style.animationDelay=`${i*80}ms`;return tile;
-   }));
-  }
   if(st.fly)flight=fly();await sleep(st.ms);stage.classList.remove('on');await sleep(800)}
  await flight;
-  $('#after').hidden=false;document.body.classList.add('open');initReveals();await sleep(150);
+  $('#after').hidden=false;document.body.classList.add('open');prepareMessageLines();initReveals();await sleep(150);
   startScrollCue();
 }
 $('#go').addEventListener('click',board);
 $('#again').addEventListener('click',()=>location.reload());
 let parallaxFrame=0;
+let messageLayoutFrame=0;
+addEventListener('resize',()=>{
+ if(!document.body.classList.contains('open')||messageLayoutFrame)return;
+ messageLayoutFrame=requestAnimationFrame(()=>{
+  messageLayoutFrame=0;prepareMessageLines();initReveals();
+ });
+});
 addEventListener('scroll',()=>{
   if(reduce||!document.body.classList.contains('open')||parallaxFrame)return;
   parallaxFrame=requestAnimationFrame(()=>{
@@ -161,7 +183,9 @@ addEventListener('scroll',()=>{
 },{passive:true});
 
 /* contenu */
-$('#msg').innerHTML=C.message.map(p=>`<p>${p}</p>`).join('');$('#sign').textContent='— '+C.sign;
-$('#gtitle').textContent=C.gift.title;$('#gtext').textContent=C.gift.text;
-$('#strip').innerHTML=C.photos.length?C.photos.map(p=>`<figure class="ph"><img src="${p.src}" alt="${p.cap||''}" loading="lazy" onerror="this.parentNode.remove()">${p.cap?`<figcaption>${p.cap}</figcaption>`:''}</figure>`).join(''):'<div class="ph empty">Photos à venir</div>'.repeat(3);
+$('#msg').replaceChildren(...C.message.map(text=>{
+ const paragraph=document.createElement('p');paragraph.textContent=text;return paragraph;
+}));
+$('#sign').textContent='— '+C.signature;
+$('#gtitle').textContent='Destination : '+C.gift.destination;$('#gtext').textContent=C.gift.text;
 })();
