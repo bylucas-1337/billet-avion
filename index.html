@@ -18,6 +18,7 @@
 </defs></svg>
 
 <canvas id="map" aria-hidden="true"></canvas>
+<div id="ambience" aria-hidden="true"></div>
 <div id="clouds" aria-hidden="true"></div>
 
 <main id="intro" class="screen">
@@ -75,15 +76,55 @@
 </svg>
 
 <div id="after" hidden>
-  <section class="letter"><svg class="logo sm"><use href="#lg"/></svg><div id="msg"></div><p class="sign" id="sign"></p></section>
-  <section class="gift"><div class="gc">
-    <div class="gh"><b>Prochain vol</b><span>AF-11/12</span></div>
+  <section class="letter" data-reveal aria-labelledby="letter-title">
+    <svg class="logo sm"><use href="#lg"/></svg><h1 class="section-heading" id="letter-title">Un voyage à partager</h1>
+    <div id="msg"></div><p class="sign" id="sign"></p>
+  </section>
+  <div class="flight-path" data-reveal aria-hidden="true">
+    <svg viewBox="0 0 320 110" role="presentation">
+      <path class="route-base" d="M18 55C90 55 96 16 160 24S230 94 302 55"/>
+      <path class="route-line" pathLength="1" d="M18 55C90 55 96 16 160 24S230 94 302 55"/>
+      <g class="route-plane"><path d="M-12-6 13 0-12 6-5 0Z" fill="currentColor"/></g>
+    </svg>
+  </div>
+  <section class="gift" data-reveal aria-labelledby="gtitle"><div class="gc">
+    <div class="gh"><span>AF-11/12</span></div>
     <h2 id="gtitle"></h2><p id="gtext"></p>
-    <dl><div><dt>De</dt><dd>Toulouse</dd></div><div><dt>À</dt><dd>Aéroscopia, Blagnac</dd></div><div><dt>Date</dt><dd id="gdate"></dd></div><div><dt>Classe</dt><dd>First</dd></div></dl>
   </div></section>
-  <section class="gal"><h2>Souvenirs de bord</h2><div class="strip" id="strip"></div></section>
-  <footer><p>Lucas Airlines vous remercie de votre confiance.</p><button id="again" class="go ghost">Revoir le décollage</button></footer>
+  <div class="flight-path" data-reveal aria-hidden="true">
+    <svg viewBox="0 0 320 110" role="presentation">
+      <path class="route-base" d="M18 55C90 55 96 16 160 24S230 94 302 55"/>
+      <path class="route-line" pathLength="1" d="M18 55C90 55 96 16 160 24S230 94 302 55"/>
+      <g class="route-plane"><path d="M-12-6 13 0-12 6-5 0Z" fill="currentColor"/></g>
+    </svg>
+  </div>
+  <section class="flight-info" data-reveal aria-labelledby="flight-info-title">
+    <h2 class="section-heading" id="flight-info-title">Informations de vol</h2>
+    <div class="info-grid">
+      <article class="info-card" data-reveal style="--card-index:0"><span>N° de vol</span><strong>AF-11/12</strong></article>
+      <article class="info-card" data-reveal style="--card-index:1"><span>Porte</span><strong>17</strong></article>
+      <article class="info-card" data-reveal style="--card-index:2"><span>Classe</span><strong>First</strong></article>
+      <article class="info-card" data-reveal style="--card-index:3"><span>Itinéraire</span><strong>Toulouse <i aria-hidden="true">→</i> Aéroscopia</strong></article>
+    </div>
+  </section>
+  <div class="flight-path" data-reveal aria-hidden="true">
+    <svg viewBox="0 0 320 110" role="presentation">
+      <path class="route-base" d="M18 55C90 55 96 16 160 24S230 94 302 55"/>
+      <path class="route-line" pathLength="1" d="M18 55C90 55 96 16 160 24S230 94 302 55"/>
+      <g class="route-plane"><path d="M-12-6 13 0-12 6-5 0Z" fill="currentColor"/></g>
+    </svg>
+  </div>
+  <section class="gal" data-reveal aria-labelledby="gallery-title"><h2 class="section-heading" id="gallery-title">Souvenirs de bord</h2><div class="strip" id="strip"></div></section>
+  <div class="flight-path" data-reveal aria-hidden="true">
+    <svg viewBox="0 0 320 110" role="presentation">
+      <path class="route-base" d="M18 55C90 55 96 16 160 24S230 94 302 55"/>
+      <path class="route-line" pathLength="1" d="M18 55C90 55 96 16 160 24S230 94 302 55"/>
+      <g class="route-plane"><path d="M-12-6 13 0-12 6-5 0Z" fill="currentColor"/></g>
+    </svg>
+  </div>
+  <footer data-reveal><p>Lucas Airlines vous remercie de votre confiance.</p><button id="again" class="go ghost">Revoir le décollage</button></footer>
 </div>
+<div id="scroll-cue" aria-hidden="true"><span class="cue-chevron"></span><span>Continuer le voyage</span></div>
 
 <script src="map.js"></script><script src="content.js"></script><script src="script.js"></script>
 </body></html>
