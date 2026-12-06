@@ -7,7 +7,7 @@ window.CONTENT={
  ],
  message:["Joyeux anniversaire, Gabrielle.","Cette année, je voulais t'offrir autre chose qu'un objet : un moment à vivre, et des souvenirs à ramener."],
  sign:"Lucas",
- gift:{title:"Destination : Aéroscopia",text:"Une visite du musée de l'aéronautique de Blagnac : Concorde, avions de légende et cockpits à explorer. Le voyage commence à deux pas de Toulouse.",date:"As you wish, on la choisit ensemble"},
+ gift:{title:"Destination : scopia",text:"Une visite du musée de l'Aéroaéronautique de Blagnac : Concorde, avions de légende et cockpits à explorer. Le voyage commence à deux pas de Toulouse.",date:"As you wish, on la choisit ensemble"},
  // Mets tes images dans /photos puis liste-les ici
  photos:[ /* {src:"photos/01.jpg",cap:"Légende"} */ ]
 };
