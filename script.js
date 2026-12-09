@@ -193,3 +193,20 @@ $('#msg').replaceChildren(...C.message.map(text=>{
 $('#sign').textContent='— '+C.signature;
 $('#gtitle').textContent='Destination : '+C.gift.destination;$('#gtext').textContent=C.gift.text;
 })();
+document.getElementById('fs-btn').addEventListener('click', async () => {
+  const el = document.documentElement;
+  try {
+    if (document.fullscreenElement) {
+      screen.orientation?.unlock?.();
+      await document.exitFullscreen();
+      return;
+    }
+    if (!el.requestFullscreen) throw new Error('non supporté');
+    await el.requestFullscreen();
+    await screen.orientation.lock('landscape');
+  } catch (e) {
+    if (!document.fullscreenElement) {
+      alert('Tourne ton téléphone en paysage ✈️');
+    }
+  }
+});
