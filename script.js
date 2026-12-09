@@ -86,8 +86,11 @@ function clouds(){if(reduce)return;const el=$('#clouds');
  for(let i=0;i<10;i++){const c=document.createElement('div'),w=200+Math.random()*320;c.className='cloud';c.style.cssText=`width:${w}px;height:${w*.35}px`;el.appendChild(c);
   const sx=-w+Math.random()*W*.9,sy=-w*.3-Math.random()*H*.2;
   c.animate([{transform:`translate(${sx}px,${sy}px)`,opacity:0},{opacity:.8,offset:.2},{opacity:.8,offset:.8},{transform:`translate(${sx+W*1.3}px,${sy+H*1.4}px)`,opacity:0}],{duration:(reduce?800:2800)+Math.random()*3200,delay:Math.random()*2500,easing:'linear'}).onfinish=()=>c.remove()}}
-function fly(){return new Promise(res=>{
+function fly(){return new Promise(async res=>{
  if(reduce){res();return}
+ const B=window.Beluga3D;
+ if(B){await Promise.race([B.ready,sleep(2500)])}
+ if(B&&B.ok){panT.x=110;panT.y=80;clouds();B.fly({duration:7500}).then(res);return}
  const b=$('#beluga'),pw=Math.min(innerWidth*.82,620),ph=pw*230/620;b.style.width=pw+'px';b.style.height=ph+'px';b.style.display='block';
  const sx=W+pw*.5,sy=H*.92,ex=-pw*1.15,ey=-ph*1.6,th=Math.atan2(sy-ey,sx-ex);
  const f=(x,y,s)=>`translate(${x}px,${y}px) rotate(${th}rad) scale(${s})`;
@@ -157,6 +160,7 @@ async function board(){
  $('#intro').classList.add('away');await sleep(1000);
  let flight=Promise.resolve();
  for(const st of C.steps){
+  if(st.wait)await flight;                    /* attend la fin du vol avant ce texte */
   const line=$('#line');
   line.textContent=st.t;$('#sub').textContent=st.s||'';
   stage.className='stage'+(st.k?' big':'');void stage.offsetWidth;stage.classList.add('on');

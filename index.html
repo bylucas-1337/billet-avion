@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -58,6 +59,7 @@
 
 <section id="stage" class="stage" aria-live="polite"><p id="line"></p><small id="sub"></small></section>
 
+<canvas id="beluga3d" aria-hidden="true"></canvas>
 <svg id="beluga" viewBox="0 0 620 230" aria-hidden="true">
   <path d="M215 165L330 214L358 214L322 165Z" fill="#cfd9e5" stroke="#8da0b6" stroke-width="2"/>
   <rect x="292" y="168" width="10" height="14" fill="#9fb0c3"/>
@@ -102,4 +104,5 @@
 <div id="scroll-cue" aria-hidden="true"><span class="cue-chevron"></span><span>Continuer le voyage</span></div>
 
 <script src="map.js"></script><script src="content.js"></script><script src="script.js"></script>
+<script type="module" src="beluga3d.js"></script>
 </body></html>
